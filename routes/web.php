@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\CmsController;
 
 // Include auth routes
 require __DIR__.'/auth.php';
@@ -24,6 +25,19 @@ Route::get('/leave-a-mark', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 })->name('leave-a-mark');
+
+// CMS API Routes
+Route::prefix('api/cms')->group(function () {
+    Route::get('/pages', [CmsController::class, 'getAllPages']);
+    Route::get('/pages/{slug}', [CmsController::class, 'getPage']);
+    Route::get('/pages/{slug}/data', [CmsController::class, 'getPageData']);
+    Route::get('/settings', [CmsController::class, 'getSettings']);
+    Route::get('/settings/{group}', [CmsController::class, 'getSettings']);
+    Route::get('/setting/{key}', [CmsController::class, 'getSetting']);
+    Route::get('/media', [CmsController::class, 'getMedia']);
+    Route::get('/home', [CmsController::class, 'getHomePage']);
+    Route::get('/styling', [CmsController::class, 'getStylingOptions']);
+});
 
 Route::middleware([
     'auth:sanctum',
